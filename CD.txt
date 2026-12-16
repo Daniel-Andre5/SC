@@ -1,0 +1,6 @@
+Docker network créate –subnet=10.10.1.0/24 lan11
+Docker run -dit –name lan1-c1 –network lan1 –ip 10.10.1.10 –cap-add=NET_ADMIN alpine sh
+Docker run -dit –name router –privileged alpine sh
+Docker network connect –-ip 10.10.1.254 lan1 router
+Echo 1 > /proc/sys/net/ipv4/ip_forward
+docker exec lan1-c1 ip route replace default via 10.10.1.254
